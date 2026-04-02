@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loyalty Programme Launch — Milestones</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --c-tech:      #3B7DD8;
+    --c-app:       #8B5CF6;
+    --c-finance:   #E8A838;
+    --c-ba:        #0EA5E9;
+    --c-franchise: #F97316;
+    --c-cx:        #10B981;
+    --c-store:     #EC4899;
+    --c-marketing: #14B8A6;
+    --overdue:     #DC2626;
+    --text:        #111827;
+    --muted:       #6B7280;
+    --border:      #E5E7EB;
+    --bg:          #F9FAFB;
+  }
+  body { font-family: 'Inter', sans-serif; background: #fff; color: var(--text); font-size: 14px; -webkit-font-smoothing: antialiased; }
+
+  /* ── HEADER ── */
+  .page-header { padding: 28px 24px 24px; border-bottom: 1px solid var(--border); max-width: 1100px; margin: 0 auto; }
+  .page-header h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .header-sub { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .project-summary { font-size: 13px; color: #374151; line-height: 1.65; margin-bottom: 16px; }
+  .launch-strip { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; font-size: 12px; flex-wrap: wrap; }
+  .launch-strip strong { font-weight: 600; }
+  .launch-strip .days { margin-left: auto; color: #3B7DD8; font-weight: 600; }
+
+  /* ── CALENDAR ── */
+  .calendar-section { max-width: 1100px; margin: 0 auto; padding: 24px 24px 0; }
+  .cal-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 12px; }
+
+  /* Desktop: 2 rows of 10 */
+  .cal-week { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-bottom: 6px; }
+
+  .cal-day {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    min-height: 130px;
+    padding: 10px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .cal-day.today { border: 2px solid #111827; background: #fff; }
+  .cal-day.launch-day { border: 2px solid #3B7DD8; background: #EFF6FF; }
+  .cal-day.weekend { background: #F5F5F4; }
+  .cal-day.empty { border: none; background: transparent; min-height: 0; }
+
+  .cal-day-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+  .cal-day-num { font-size: 18px; font-weight: 600; color: var(--text); line-height: 1; }
+  .cal-day-name { font-size: 10px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .cal-day.today .cal-day-num { color: #111827; }
+  .cal-day.today .cal-day-name { color: #111827; font-weight: 700; }
+  .cal-day.launch-day .cal-day-num { color: #3B7DD8; }
+  .cal-day.launch-day .cal-day-name { color: #3B7DD8; font-weight: 700; }
+  .cal-day.weekend .cal-day-name { color: #A8A29E; }
+
+  .cal-tasks { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+
+  .cal-task-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 4px 6px;
+    border-radius: 5px;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  .cal-task-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+  .cal-task-name { font-size: 10px; font-weight: 500; color: var(--text); line-height: 1.35; }
+  .cal-task-pill.high-risk { border-color: #FECACA; background: #FFF7F7; }
+  .cal-task-pill.high-risk .cal-task-name { color: #991B1B; }
+  .cal-task-pill.done-task { opacity: 0.4; }
+
+  .launch-emoji { font-size: 28px; text-align: center; margin-top: 8px; }
+  .launch-label { font-size: 11px; font-weight: 700; color: #3B7DD8; text-align: center; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; }
+
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .cal-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+  .cal-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── SECTION LEGEND ── */
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 24px; border-bottom: 1px solid var(--border); max-width: 1100px; margin: 0 auto; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); font-weight: 500; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── TIMELINE ── */
+  .timeline-wrap { max-width: 1100px; margin: 0 auto; padding: 24px 24px 32px; }
+  .tl-date { width: 64px; padding-right: 12px; padding-top: 10px; text-align: right; flex-shrink: 0; font-size: 11px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .tl-tasks { flex: 1; padding: 4px 0 4px 14px; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .task-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: #F9FAFB; border: 1px solid var(--border); cursor: pointer; transition: all 0.15s; width: 100%; user-select: none; }
+  .task-pill:hover { background: #F3F4F6; border-color: #D1D5DB; }
+  .task-pill.done { opacity: 0.38; }
+  .task-pill.done:hover { opacity: 0.6; }
+  .task-pill.expanded { background: #F0F4FF; border-color: #C7D2FE; }
+  .pill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .pill-name { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; min-width: 0; }
+  .pill-section { font-size: 10px; color: var(--muted); font-weight: 400; flex-shrink: 0; white-space: nowrap; display: none; }
+  .pill-status { font-size: 10px; font-weight: 500; flex-shrink: 0; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+  .pill-status.done    { background: #D1FAE5; color: #065F46; }
+  .pill-status.inprog  { background: #DBEAFE; color: #1D4ED8; }
+  .pill-status.risk    { background: #FEE2E2; color: #991B1B; }
+  .pill-status.nostart { background: #F3F4F6; color: #6B7280; }
+  .overdue-icon { font-size: 11px; color: var(--overdue); flex-shrink: 0; display: flex; align-items: center; gap: 3px; font-weight: 600; }
+  .overdue-icon svg { width: 13px; height: 13px; }
+  .task-detail { display: none; margin-top: 4px; margin-left: 24px; padding: 10px 14px; background: #F8FAFF; border: 1px solid #E0E7FF; border-radius: 8px; font-size: 12px; color: #374151; line-height: 1.6; }
+  .task-detail.visible { display: block; }
+  .task-detail .det-row { display: flex; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
+  .task-detail .det-key { color: #9CA3AF; font-weight: 500; min-width: 56px; }
+  .task-detail .det-val { color: #111827; font-weight: 500; }
+  .spine-col { width: 20px; flex-shrink: 0; position: relative; }
+  .spine-line { position: absolute; left: 50%; transform: translateX(-50%); top: 0; bottom: 0; width: 2px; background: #E5E7EB; }
+  .spine-dot { position: absolute; left: 50%; transform: translateX(-50%); width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #fff; top: 12px; z-index: 2; }
+  .phase-sep { display: flex; align-items: center; gap: 12px; margin: 18px 0 14px 84px; }
+  .phase-sep-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9CA3AF; white-space: nowrap; }
+  .phase-sep-line { flex: 1; height: 1px; background: #F3F4F6; }
+
+  /* ── RISK ── */
+  .bottom-sections { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; display: flex; flex-direction: column; gap: 28px; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .section-header h2 { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; white-space: nowrap; }
+  .section-divider { flex: 1; height: 1px; background: var(--border); }
+  .risk-items { display: flex; flex-direction: column; gap: 8px; }
+  .risk-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 8px; border: 1px solid #FECACA; background: #FFF7F7; }
+  .ri-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .ri-content { flex: 1; min-width: 0; }
+  .ri-title { font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 2px; }
+  .ri-desc { font-size: 12px; color: #6B7280; line-height: 1.5; }
+
+  /* ── TABLET: 5 cols ── */
+  @media (max-width: 900px) {
+    .page-header, .calendar-section, .legend, .timeline-wrap, .bottom-sections { padding-left: 20px; padding-right: 20px; }
+    .cal-week { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .cal-day { min-height: 110px; padding: 8px 8px 6px; }
+    .cal-day-num { font-size: 15px; }
+    .cal-day.empty { display: none; }
+    .pill-section { display: none; }
+  }
+
+  /* ── MOBILE: 4 cols ── */
+  @media (max-width: 600px) {
+    .page-header, .calendar-section, .legend, .timeline-wrap, .bottom-sections { padding-left: 14px; padding-right: 14px; }
+    .page-header { padding-top: 20px; padding-bottom: 18px; }
+    .page-header h1 { font-size: 18px; }
+    .project-summary { font-size: 12px; }
+    .cal-week { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .cal-day { min-height: 90px; padding: 6px 6px 5px; border-radius: 8px; }
+    .cal-day-num { font-size: 14px; }
+    .cal-day-name { font-size: 8px; }
+    .cal-task-name { font-size: 9px; }
+    .cal-task-dot { width: 6px; height: 6px; margin-top: 2px; }
+    .cal-task-pill { padding: 3px 5px; gap: 4px; }
+    .cal-legend { gap: 8px; }
+    .cal-legend-item { font-size: 10px; }
+    .launch-emoji { font-size: 22px; }
+    .launch-label { font-size: 9px; }
+    .legend { gap: 8px; }
+    .legend-item { font-size: 10px; }
+    .tl-date { width: 52px; font-size: 10px; }
+    .pill-name { font-size: 12px; }
+    .pill-status { display: none; }
+    .phase-sep { margin-left: 68px; }
+    .task-detail { margin-left: 16px; }
+    .ri-title { font-size: 12px; }
+    .ri-desc { font-size: 11px; }
+  }
+
+  /* ── SMALL MOBILE: 3 cols ── */
+  @media (max-width: 420px) {
+    .cal-week { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .cal-day { min-height: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <h1>Loyalty Programme Launch</h1>
+  <div class="header-sub">Milestone tracker · As of 2 April 2026 · 13 key milestones</div>
+  <p class="project-summary">
+    This tracker shows the key milestones for the loyalty programme launch — the critical checkpoints each team must hit before go-live. <strong>Click any milestone to see who is responsible.</strong>
+  </p>
+  <div class="launch-strip">
+    <span>🚀</span>
+    <span>Launch date: <strong>20 April 2026</strong></span>
+    <span class="days">18 days to go</span>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="calendar-section">
+  <div class="cal-title">Countdown to Launch — 2 Apr to 20 Apr 2026</div>
+
+  <div class="cal-week" id="cal-grid"></div>
+
+  <div class="cal-legend">
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--c-franchise)"></div>Franchisee Comms</div>
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--c-tech)"></div>Tech & Integrations</div>
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--c-app)"></div>App Dev & UX</div>
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--c-store)"></div>Store Training</div>
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--c-ba)"></div>BA Training</div>
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--c-finance)"></div>Finance</div>
+    <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--c-cx)"></div>Customer Experience</div>
+    <div class="cal-legend-item" style="margin-left:8px;">
+      <div style="width:9px;height:9px;border-radius:50%;background:#DC2626;flex-shrink:0;"></div>
+      <span style="color:#DC2626;">At Risk</span>
+    </div>
+    <div class="cal-legend-item">
+      <div style="width:9px;height:9px;border-radius:50%;background:#10B981;flex-shrink:0;"></div>
+      <span>Completed</span>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline-wrap"><div id="timeline"></div></div>
+
+<!-- RISK ONLY -->
+<div class="bottom-sections">
+  <div>
+    <div class="section-header"><h2>⚠ Risk Summary</h2><div class="section-divider"></div></div>
+    <div class="risk-items">
+      <div class="risk-item"><div class="ri-icon">🔴</div><div class="ri-content"><div class="ri-title">2 milestones are overdue and not completed</div><div class="ri-desc">T&C's operations manual (due 27 Mar) and Pilot POS build (due 30 Mar) are both past due and flagged At Risk. These are blockers — nothing downstream closes cleanly until these are resolved.</div></div></div>
+      <div class="risk-item"><div class="ri-icon">🔴</div><div class="ri-content"><div class="ri-title">OB email migration is at risk with 3 days left</div><div class="ri-desc">All stores switching to OB email addresses is due 5 Apr and marked At Risk. This needs immediate escalation — stores cannot operate loyalty without this in place.</div></div></div>
+      <div class="risk-item"><div class="ri-icon">🟠</div><div class="ri-content"><div class="ri-title">WiFi for all stores is not confirmed</div><div class="ri-desc">Stores cannot process loyalty transactions without WiFi. Due 12 Apr and still In Progress. Paddy & John own this — a clear resolution date is needed now.</div></div></div>
+      <div class="risk-item"><div class="ri-icon">🟠</div><div class="ri-content"><div class="ri-title">FOH/BOH training completes just 4 days before launch</div><div class="ri-desc">Staff training (due 16 Apr) leaves almost no buffer. Any delay here directly threatens launch readiness on 20 Apr.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const COL = {
+  'Financial Model & Costing':              '#E8A838',
+  'Tech Infrastructure & Integrations':     '#3B7DD8',
+  'App Development & UX':                   '#8B5CF6',
+  'Customer Experience & Operations':       '#10B981',
+  'Franchisee Enablement & Communication':  '#F97316',
+  'Business Analyst Onboarding & Training': '#0EA5E9',
+  'Store Training & Readiness':             '#EC4899',
+  'Marketing & Launch Communications':      '#14B8A6',
+};
+const SHORT = {
+  'Financial Model & Costing':              'Finance',
+  'Tech Infrastructure & Integrations':     'Tech & Integrations',
+  'App Development & UX':                   'App Dev & UX',
+  'Customer Experience & Operations':       'Customer Experience',
+  'Franchisee Enablement & Communication':  'Franchisee Comms',
+  'Business Analyst Onboarding & Training': 'BA Training',
+  'Store Training & Readiness':             'Store Training',
+  'Marketing & Launch Communications':      'Marketing',
+};
+
+const MILESTONES = [
+  {"name":"Roadshow week CPT, JHB, KZN","section":"Franchisee Enablement & Communication","phase":"Pre-Launch","status":"Done","dueDate":"2026-03-16","daysToDue":-17,"isDone":true,"owner":"Paddy & John"},
+  {"name":"Prepare the policy, legalities and T&C's (operations manual)","section":"Franchisee Enablement & Communication","phase":"Pre-Launch","status":"At Risk","dueDate":"2026-03-27","daysToDue":-6,"isDone":false,"owner":"Paddy & John"},
+  {"name":"Pilot POS build and integrate","section":"Tech Infrastructure & Integrations","phase":"Pre-Launch","status":"At Risk","dueDate":"2026-03-30","daysToDue":-3,"isDone":false,"owner":"Nasreen / Carmen + Maurice"},
+  {"name":"Loyalty SOP completed","section":"Customer Experience & Operations","phase":"Pre-Launch","status":"Done","dueDate":"2026-04-01","daysToDue":-1,"isDone":true,"owner":"Corne / Carlos"},
+  {"name":"App design sign-off completed","section":"App Development & UX","phase":"Pre-Launch","status":"In Progress","dueDate":"2026-04-03","daysToDue":1,"isDone":false,"owner":"Jonathan / Cara"},
+  {"name":"All stores to use the OB email addresses — CRITICAL","section":"Franchisee Enablement & Communication","phase":"Pre-Launch","status":"At Risk","dueDate":"2026-04-05","daysToDue":3,"isDone":false,"owner":"Paddy & John"},
+  {"name":"Checklist for Loyalty launch in store","section":"Franchisee Enablement & Communication","phase":"Pre-Launch","status":"Not Started","dueDate":"2026-04-06","daysToDue":4,"isDone":false,"owner":"Paddy & John"},
+  {"name":"Check in with each BA, BA fully understand Loyalty","section":"Business Analyst Onboarding & Training","phase":"Pre-Launch","status":"Not Started","dueDate":"2026-04-10","daysToDue":8,"isDone":false,"owner":"Paddy & John"},
+  {"name":"WiFi confirmed for all stores","section":"Franchisee Enablement & Communication","phase":"Pre-Launch","status":"In Progress","dueDate":"2026-04-12","daysToDue":10,"isDone":false,"owner":"Paddy & John"},
+  {"name":"Confirm Just Create billing and debit order setup for monthly fees","section":"Financial Model & Costing","phase":"Pre-Launch","status":"Not Started","dueDate":"2026-04-15","daysToDue":13,"isDone":false,"owner":"Nasreen & John"},
+  {"name":"FOH, BOH and Managers trained and understand the app","section":"Store Training & Readiness","phase":"Pre-Launch","status":"In Progress","dueDate":"2026-04-16","daysToDue":14,"isDone":false,"owner":"Corne / Stiaan"},
+  {"name":"Test OB direct to ensure it is working nationwide","section":"Tech Infrastructure & Integrations","phase":"Pre-Launch","status":"Not Started","dueDate":"2026-04-17","daysToDue":15,"isDone":false,"owner":"Andrew Flanagan"},
+  {"name":"HARD LAUNCH — Loyalty Program Go-Live","section":"Tech Infrastructure & Integrations","phase":"Launch","status":"Not Started","dueDate":"2026-04-20","daysToDue":18,"isDone":false,"owner":"Uriel Filiba"},
+];
+
+// Build lookup by date
+const msByDate = {};
+MILESTONES.forEach(m => {
+  if (!msByDate[m.dueDate]) msByDate[m.dueDate] = [];
+  msByDate[m.dueDate].push(m);
+});
+
+const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function buildCalDay(dateStr, isToday, isLaunch) {
+  const d = new Date(dateStr + 'T00:00:00');
+  const milestones = msByDate[dateStr] || [];
+  const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+
+  const cell = document.createElement('div');
+  cell.className = `cal-day${isToday ? ' today' : ''}${isLaunch ? ' launch-day' : ''}${isWeekend && !isToday && !isLaunch ? ' weekend' : ''}`;
+
+  const dayName = isToday ? 'Today' : isLaunch ? 'Launch 🚀' : DAY_NAMES[d.getDay()];
+
+  let html = `
+    <div class="cal-day-head">
+      <div class="cal-day-num">${d.getDate()}</div>
+      <div class="cal-day-name">${dayName}</div>
+    </div>
+  `;
+
+  if (isLaunch && milestones.length === 0) {
+    html += `<div class="launch-emoji">🚀</div><div class="launch-label">Go-Live</div>`;
+  }
+
+  if (milestones.length) {
+    html += `<div class="cal-tasks">`;
+    milestones.forEach(m => {
+      const col = COL[m.section] || '#9CA3AF';
+      const isHigh = (m.status === 'At Risk' || m.daysToDue < 0) && !m.isDone;
+      const isDone = m.isDone;
+      const dotCol = isDone ? '#10B981' : isHigh ? '#DC2626' : col;
+      html += `
+        <div class="cal-task-pill${isHigh ? ' high-risk' : ''}${isDone ? ' done-task' : ''}">
+          <div class="cal-task-dot" style="background:${dotCol}"></div>
+          <div class="cal-task-name">${m.name}</div>
+        </div>`;
+    });
+    html += `</div>`;
+  }
+
+  cell.innerHTML = html;
+  return cell;
+}
+
+function buildEmptyDay() {
+  const cell = document.createElement('div');
+  cell.className = 'cal-day empty';
+  return cell;
+}
+
+// Single continuous grid — all 19 days flow together
+const calGrid = document.getElementById('cal-grid');
+for (let day = 2; day <= 20; day++) {
+  const dateStr = `2026-04-${String(day).padStart(2,'0')}`;
+  calGrid.appendChild(buildCalDay(dateStr, day === 2, day === 20));
+}
+
+// ── TIMELINE ──
+function fmtDate(s) {
+  return new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+}
+function statusClass(s) {
+  if (s === 'Done') return 'done';
+  if (s === 'At Risk') return 'risk';
+  if (s === 'In Progress' || s === 'On Track') return 'inprog';
+  return 'nostart';
+}
+function calcRisk(t) {
+  if (t.isDone) return 'Completed';
+  if (t.status === 'At Risk' || t.daysToDue < 0) return 'High';
+  if (t.daysToDue <= 3) return 'Medium';
+  return 'Low';
+}
+
+const byDate = {};
+MILESTONES.forEach(t => {
+  if (!byDate[t.dueDate]) byDate[t.dueDate] = [];
+  byDate[t.dueDate].push(t);
+});
+const sortedDates = Object.keys(byDate).sort();
+const tl = document.getElementById('timeline');
+let lastPhase = null;
+let todayInserted = false;
+
+sortedDates.forEach((dateStr, di) => {
+  const tasks = byDate[dateStr];
+  const phase = tasks[0].phase;
+
+  if (!todayInserted && tasks[0].daysToDue >= 0) {
+    const m = document.createElement('div');
+    m.style.cssText = 'margin: 4px 0 12px 96px; display:flex; align-items:center; gap:8px;';
+    m.innerHTML = `<div style="height:1.5px;width:20px;background:#111827;"></div><span style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#111827;">Today</span><div style="flex:1;height:1px;background:#E5E7EB;"></div>`;
+    tl.appendChild(m);
+    todayInserted = true;
+  }
+
+  if (phase !== lastPhase) {
+    const sep = document.createElement('div');
+    sep.className = 'phase-sep';
+    sep.innerHTML = `<span class="phase-sep-label">${phase}</span><div class="phase-sep-line"></div>`;
+    tl.appendChild(sep);
+    lastPhase = phase;
+  }
+
+  if (dateStr === '2026-04-20') {
+    const m = document.createElement('div');
+    m.style.cssText = 'margin: 8px 0 10px 96px; display:flex; align-items:center; gap:8px;';
+    m.innerHTML = `<div style="height:2px;width:20px;background:#3B7DD8;"></div><span style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#3B7DD8;">🚀 Launch</span><div style="flex:1;height:1.5px;background:#BFDBFE;"></div>`;
+    tl.appendChild(m);
+  }
+
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex; align-items:stretch; min-height:38px;';
+
+  const dateCol = document.createElement('div');
+  dateCol.className = 'tl-date';
+  dateCol.style.paddingTop = '10px';
+  dateCol.textContent = fmtDate(dateStr);
+  row.appendChild(dateCol);
+
+  const spineCol = document.createElement('div');
+  spineCol.className = 'spine-col';
+  const spineLine = document.createElement('div');
+  spineLine.className = 'spine-line';
+  if (di === sortedDates.length - 1) spineLine.style.height = '14px';
+  spineCol.appendChild(spineLine);
+  const highRisk = tasks.find(t => !t.isDone && (t.daysToDue < 0 || t.status === 'At Risk'));
+  const allDone = tasks.every(t => t.isDone);
+  const spineDot = document.createElement('div');
+  spineDot.className = 'spine-dot';
+  spineDot.style.background = highRisk ? '#DC2626' : allDone ? '#10B981' : COL[tasks[0].section] || '#9CA3AF';
+  spineCol.appendChild(spineDot);
+  row.appendChild(spineCol);
+
+  const tasksCol = document.createElement('div');
+  tasksCol.className = 'tl-tasks';
+
+  tasks.forEach((t, idx) => {
+    const col = COL[t.section] || '#9CA3AF';
+    const isOverdue = t.daysToDue < 0 && !t.isDone;
+    const risk = calcRisk(t);
+    const riskCol = risk === 'High' ? '#DC2626' : risk === 'Medium' ? '#D97706' : risk === 'Completed' ? '#059669' : '#6B7280';
+    const pillId = `pill-${di}-${idx}`;
+    const detId  = `det-${di}-${idx}`;
+    const pillWrap = document.createElement('div');
+
+    const pill = document.createElement('div');
+    pill.className = `task-pill ${t.isDone ? 'done' : ''}`;
+    pill.id = pillId;
+    pill.innerHTML = `
+      <div class="pill-dot" style="background:${col}"></div>
+      <div class="pill-name" style="white-space:normal;">${t.name}</div>
+      <div class="pill-section">${SHORT[t.section] || t.section}</div>
+      <div class="pill-status ${statusClass(t.status)}">${t.status}</div>
+      ${isOverdue ? `<div class="overdue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>OVERDUE</div>` : ''}
+    `;
+
+    const isDoneTask = t.isDone || t.status === 'Done';
+    const dueTxt = isDoneTask
+      ? `<span style="color:#059669;">Completed</span>`
+      : t.daysToDue < 0 ? `<span style="color:#DC2626;">${Math.abs(t.daysToDue)} days overdue</span>`
+      : t.daysToDue === 0 ? `<span style="color:#F97316;">Due today</span>`
+      : `${t.daysToDue} days remaining`;
+
+    const detail = document.createElement('div');
+    detail.className = 'task-detail';
+    detail.id = detId;
+    detail.innerHTML = `
+      <div class="det-row"><span class="det-key">Owner</span><span class="det-val">${t.owner || '—'}</span></div>
+      <div class="det-row"><span class="det-key">Due</span><span class="det-val">${fmtDate(t.dueDate)} · ${dueTxt}</span></div>
+      <div class="det-row"><span class="det-key">Section</span><span class="det-val">${SHORT[t.section] || t.section}</span></div>
+      <div class="det-row"><span class="det-key">Risk</span><span class="det-val" style="color:${riskCol}">${risk}</span></div>
+    `;
+
+    pill.addEventListener('click', () => {
+      const det = document.getElementById(detId);
+      const isOpen = det.classList.contains('visible');
+      document.querySelectorAll('.task-detail.visible').forEach(d => d.classList.remove('visible'));
+      document.querySelectorAll('.task-pill.expanded').forEach(p => p.classList.remove('expanded'));
+      if (!isOpen) { det.classList.add('visible'); pill.classList.add('expanded'); }
+    });
+
+    pillWrap.appendChild(pill);
+    pillWrap.appendChild(detail);
+    tasksCol.appendChild(pillWrap);
+  });
+
+  row.appendChild(tasksCol);
+  tl.appendChild(row);
+});
+</script>
+</body>
+</html>
